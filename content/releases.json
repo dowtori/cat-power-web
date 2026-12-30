@@ -2,6 +2,29 @@
   "repository": "dowtori/cat-power-web",
   "releases": [
     {
+      "version": "0.7.1",
+      "date": "2026-12-30",
+      "channel": "preview",
+      "title": "버터냥을 맨 앞에서 만나요",
+      "summary": "친구 도감에서 고양이를 찾고 바탕화면에 두기가 쉬워졌어요.",
+      "changes": [
+        "‘고양이’나 ‘버터냥’으로 검색해 보세요. 조건에 맞으면 어떤 정렬에서도 버터냥이 첫 칸에 나옵니다.",
+        "친구 카드의 그림부터 테두리까지 어디를 눌러도 선택할 수 있어요. 친구를 바꾸려면 상세 화면에서 ‘바탕화면에 두기’를 눌러주세요.",
+        "기존 친구와 진행 기록, 바탕화면에 선택한 친구가 유지돼요.",
+        "같은 버전의 설치 파일을 다시 열면 게임을 재설치하지 않고 바탕화면과 시작 메뉴 바로가기를 복구해요."
+      ],
+      "download": {
+        "url": "https://github.com/dowtori/cat-power-web/releases/download/v0.7.1/CatPower-v0.7.1-Setup.exe",
+        "bytes": 186841818,
+        "sha256": "b43c35d377f25923792d23b75a887ec21e1daefbbc3c1ec9e4434291ca0a6b3b"
+      },
+      "archive": {
+        "url": "https://github.com/dowtori/cat-power-web/releases/download/v0.7.1/CatPower-v0.7.1-windows.zip",
+        "bytes": 186938234,
+        "sha256": "d6ec502e7b0f6fb222ca12a3d655dbc069400029047b98be8f6575cfc4eab5bf"
+      }
+    },
+    {
       "version": "0.7.0",
       "date": "2026-09-28",
       "channel": "preview",

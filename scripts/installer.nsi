@@ -24,7 +24,7 @@ VIAddVersionKey "LegalCopyright" "© SIRIAI Lab"
 !define MUI_UNICON "payload\assets\cat.ico"
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TITLE "${TITLE} (beta)"
-!define MUI_WELCOMEPAGE_TEXT "v@VERSION@을 현재 Windows 계정에 설치합니다.$\r$\n$\r$\n게임이 실행 중이라면 먼저 트레이에서 종료해 주세요. 기존 저장 기록은 그대로 유지됩니다.$\r$\n$\r$\n설치하면 시작 메뉴와 바탕화면에 바로가기가 생깁니다."
+!define MUI_WELCOMEPAGE_TEXT "v@VERSION@을 설치합니다. 이전 버전이 있으면 같은 위치에 업데이트합니다.$\r$\n$\r$\n게임이 실행 중이라면 먼저 트레이에서 종료해 주세요. 기존 저장 기록은 그대로 유지됩니다.$\r$\n$\r$\n설치하면 시작 메뉴와 바탕화면에 바로가기가 생깁니다."
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_INSTFILES
 !define MUI_FINISHPAGE_TITLE "고양이가 도착했어요."
@@ -37,14 +37,48 @@ VIAddVersionKey "LegalCopyright" "© SIRIAI Lab"
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "Korean"
 
+!include "WordFunc.nsh"
+Var OldVersion
+
+Function Shortcuts
+  SetOutPath "$INSTDIR"
+  CreateShortcut "$SMPROGRAMS\${TITLE}.lnk" "$INSTDIR\${GAME}" "" "$INSTDIR\assets\cat.ico"
+  CreateShortcut "$DESKTOP\${TITLE}.lnk" "$INSTDIR\${GAME}" "" "$INSTDIR\assets\cat.ico"
+FunctionEnd
+
 Function .onInit
   SetShellVarContext current
   StrCpy $INSTDIR "${ROOT}"
-  IfFileExists "$INSTDIR\*.*" 0 done
-  IfFileExists "$INSTDIR\Uninstall.exe" done
-  MessageBox MB_ICONSTOP "설치 폴더를 확인해 주세요. 다른 파일이 들어 있어 설치를 중단합니다." /SD IDOK
+  ReadRegStr $OldVersion HKCU "${KEY}" "DisplayVersion"
+  ${If} $OldVersion != ""
+    ${VersionCompare} "$OldVersion" "@VERSION@" $0
+    ${If} $0 == 1
+      MessageBox MB_ICONINFORMATION|MB_OK "이미 더 최신 버전이 설치되어 있어요." /SD IDOK
+      Quit
+    ${EndIf}
+  ${EndIf}
+  IfFileExists "$INSTDIR\*.*" 0 checkRunning
+  IfFileExists "$INSTDIR\Uninstall.exe" known
+  MessageBox MB_ICONSTOP|MB_OK "설치 폴더에 다른 파일이 있어 설치를 중단합니다." /SD IDOK
   Abort
-done:
+known:
+  StrCmp $OldVersion "@VERSION@" 0 checkRunning
+  IfFileExists "$INSTDIR\${GAME}" 0 checkRunning
+  IfFileExists "$INSTDIR\assets\cat.ico" 0 checkRunning
+  Call Shortcuts
+  IfFileExists "$DESKTOP\${TITLE}.lnk" +3
+  MessageBox MB_ICONEXCLAMATION|MB_OK "이미 설치되어 있어요. 바탕화면 바로가기를 만들 수 없어 시작 메뉴에서 실행해 주세요." /SD IDOK
+  Quit
+  MessageBox MB_ICONINFORMATION|MB_OK "이미 v@VERSION@이 설치되어 있어요. 바탕화면과 시작 메뉴에서 게임을 열 수 있어요." /SD IDOK
+  SetErrorLevel 0
+  Quit
+checkRunning:
+  System::Call 'kernel32::OpenMutexW(i 0x100000, i 0, w "CatPower.Companion.Development.Instance") p.r0'
+  ${If} $0 != 0
+    System::Call 'kernel32::CloseHandle(p r0)'
+    MessageBox MB_RETRYCANCEL|MB_ICONINFORMATION "게임이 실행 중이에요. 작업 표시줄의 고양이 아이콘을 우클릭해 종료한 뒤 다시 시도해 주세요." /SD IDCANCEL IDRETRY checkRunning
+    Abort
+  ${EndIf}
 FunctionEnd
 
 Section "게임"
@@ -63,9 +97,10 @@ Section "게임"
   WriteRegDWORD HKCU "${KEY}" "NoModify" 1
   WriteRegDWORD HKCU "${KEY}" "NoRepair" 1
   WriteRegDWORD HKCU "${KEY}" "EstimatedSize" @KIB@
-  SetOutPath "$INSTDIR"
-  CreateShortcut "$SMPROGRAMS\${TITLE}.lnk" "$INSTDIR\${GAME}" "" "$INSTDIR\assets\cat.ico"
-  CreateShortcut "$DESKTOP\${TITLE}.lnk" "$INSTDIR\${GAME}" "" "$INSTDIR\assets\cat.ico"
+  Call Shortcuts
+  ; Remove only the superseded executable after installing the new version.
+  StrCmp $OldVersion "0.7.0" 0 +2
+  Delete "$INSTDIR\CatPower-v0.7.0.exe"
 SectionEnd
 
 Function un.onInit

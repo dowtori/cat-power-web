@@ -89,8 +89,8 @@
           {{HASH}}
         </div>
         <ol>
-          <li>업데이트라면 트레이에서 게임을 종료하세요.</li>
-          <li><b>CatPower-v{{VERSION}}-Setup.exe</b>를 열어 설치하세요.</li>
+          <li>업데이트 전에는 바탕화면 친구를 우클릭해 ‘종료’를 눌러주세요.</li>
+          <li><b>CatPower-v{{VERSION}}-Setup.exe</b>를 열어 설치하거나 기존 버전을 업데이트하세요.</li>
           <li>바탕화면이나 시작 메뉴에서 <b>몰컴은 고양이를 싣고</b>를 실행하세요.</li>
         </ol>
       </div>
@@ -102,6 +102,7 @@
     </section>
     <section id="faq">
       <h2>자주 묻는 질문</h2>
+      <details><summary>이미 설치했는데 바로가기가 없어요.</summary><p>같은 버전의 설치 파일을 다시 열면 게임은 그대로 두고 바탕화면과 시작 메뉴의 바로가기를 복구해요. 평소에는 설치 파일 대신 바로가기로 실행하세요.</p></details>
       <details><summary>입력한 내용도 기록하나요?</summary><p>게임은 키보드와 스크롤 활동의 종류와 횟수만 사용해요. 입력 내용, 클립보드, 앱 사용 기록은 저장하지 않아요.</p></details>
       <details><summary>Windows에서 경고가 뜨면 어떻게 하나요?</summary><p>{{WARNING}} <a href="#download">설치 안내</a>에서 설치 파일의 SHA-256 값을 확인하세요. 출처가 불분명하거나 값이 다르면 실행하지 마세요.</p></details>
       <details><summary>업데이트해도 이어서 할 수 있나요?</summary><p>같은 Windows 계정에서 0.1.2 이후 저장을 이어받아요. 업데이트 전에 <code>%LOCALAPPDATA%/CatPower/companion-reboot/save.json</code>을 복사해 두세요. 재설계 이전 1.x 저장은 호환되지 않아요.</p></details>

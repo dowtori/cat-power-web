@@ -23,6 +23,12 @@ test('build produces real assets, anchor targets and rendered release notes', as
   const html = await readFile(path.join(root, 'dist/index.html'), 'utf8');
   assert.ok(!html.includes('{{'));
   assert.ok(html.includes('lang="ko"'));
+  assert.ok(html.includes('<link rel="canonical" href="https://cat.siriai.co.kr/">'));
+  assert.match(html, /<footer[\s\S]*SIRIAI Lab[\s\S]*mailto:/);
+  for (const pattern of [/<title>(.*?)<\/title>/, /og:title" content="(.*?)"/, /<h1[^>]*>(.*?)<\/h1>/, /<header[\s\S]*?<a [^>]+>(.*?)<\/a>/]) {
+    const title = html.match(pattern)[1].replace(/<[^>]*>/g, '');
+    assert.equal(title.includes('(beta)'), data.releases[0].channel === 'preview');
+  }
   assert.ok(html.includes(`v${data.releases[0].version}`));
   for (const match of html.matchAll(/(?:src|href)="(\/[^"#]+)"/g)) await access(path.join(root, 'dist', match[1]));
   for (const match of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(`id="${match[1]}"`), `Missing anchor ${match[1]}`);

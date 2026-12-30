@@ -3,6 +3,12 @@
   "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [{
+    "source": "/",
+    "has": [{ "type": "host", "value": "cat-power-web.vercel.app" }],
+    "destination": "https://cat.siriai.co.kr/",
+    "permanent": false
+  }],
   "headers": [{ "source": "/(.*)", "headers": [
     { "key": "X-Content-Type-Options", "value": "nosniff" },
     { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },

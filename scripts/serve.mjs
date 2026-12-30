@@ -4,7 +4,7 @@ import path from 'node:path';
 import { build, root } from './build.mjs';
 await build();
 const base = path.join(root, 'dist');
-const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.ico':'image/x-icon','.json':'application/json','.ttf':'font/ttf','.otf':'font/otf'};
+const types = {'.js':'text/javascript; charset=utf-8','.woff2':'font/woff2','.webp':'image/webp','.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.ico':'image/x-icon','.json':'application/json','.ttf':'font/ttf','.otf':'font/otf'};
 createServer(async(req,res) => {
   try {
     const url = new URL(req.url, 'http://localhost');

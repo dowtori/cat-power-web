@@ -29,16 +29,20 @@ export async function build() {
   const download = latest.download;
   const label = latest.channel === 'preview' ? '개발판' : '정식 버전';
   let html = await readFile(path.join(root, 'src.html'), 'utf8');
-  const button = download ? `<a class="button download" href="${escape(download.url)}">Windows용 ${label} 다운로드 <span aria-hidden="true">↓</span></a>` : '<p class="pending">다운로드 파일을 준비하고 있어요.</p>';
-  const notes = data.releases.map((r, i) => `<article class="release" id="v${r.version}"><div class="release-meta"><span class="version">v${r.version}</span><time datetime="${r.date}">${r.date.replaceAll('-', '.')}</time><span class="tag">${r.channel === 'preview' ? '개발판' : '정식 버전'}</span></div><div><h3>${escape(r.title)}${i === 0 ? '<span class="new">최신</span>' : ''}</h3><p>${escape(r.summary)}</p><details ${i === 0 ? 'open' : ''}><summary>변경 사항 자세히 보기</summary><ul>${r.changes.map(c => `<li>${escape(c)}</li>`).join('')}</ul></details></div></article>`).join('\n');
+  const button = download ? `<a class="download" href="${escape(download.url)}"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 0h7.35v7.35H0zM8.65 0H16v7.35H8.65zM0 8.65h7.35V16H0zM8.65 8.65H16V16H8.65z"/></svg>Windows 다운로드 <span aria-hidden="true">↓</span></a>` : '<p>다운로드 파일을 준비하고 있어요.</p>';
+  const notes = data.releases.map(r => `<details id="v${r.version}">
+        <summary><b>v${r.version}</b> ${escape(r.title)} <time datetime="${r.date}">${r.date.replaceAll('-', '.')}</time></summary>
+        <p>${escape(r.summary)}</p>
+        <ul>${r.changes.map(c => `<li>${escape(c)}</li>`).join('')}</ul>
+      </details>`).join('\n');
   const values = {
     BETA: latest.channel === 'preview' ? ' (beta)' : '',
-    NOTICE: latest.channel === 'preview' ? ' · 지금은 개발 중이에요.' : '',
-    VERSION: latest.version, LABEL: label, DATE: latest.date.replaceAll('-', '.'), BUTTON: button,
-    SIZE: download ? `${(download.bytes / 1024 / 1024).toFixed(1)} MB` : '파일 준비 중',
-    NOTES: notes,
-    HASH: download ? `<details class="checksum"><summary>다운로드 파일 확인 · SHA-256</summary><code>${download.sha256}</code><p>다운로드한 ZIP의 해시와 비교할 수 있어요.</p></details>` : '',
-    STATUS: latest.channel === 'preview' ? '정식 출시 전 개발판입니다. 게임 내용과 밸런스가 바뀔 수 있어요.' : '현재 공개된 정식 버전입니다.'
+    VERSION: latest.version, LABEL: label, BUTTON: button,
+    SIZE: download ? ` · ZIP ${(download.bytes / 1024 / 1024).toFixed(1)} MB` : '',
+    NOTES: notes, COUNT: data.releases.length,
+    MAIL: 'mailto:sbsiriai@gmail.com?subject=' + encodeURIComponent(`[몰컴은 고양이를 싣고] v${latest.version} 플레이 의견`),
+    WARNING: latest.channel === 'preview' ? '코드 서명이 없는 개발판이라 Windows에서 실행 경고가 뜰 수 있어요.' : 'Windows에서 경고가 뜨면 먼저 다운로드 출처를 확인하세요.',
+    HASH: download ? `<details class="checksum"><summary>ZIP 파일 확인 · SHA-256</summary><code>${download.sha256}</code></details>` : ''
   };
   html = html.replace(/\{\{([A-Z]+)\}\}/g, (_, key) => { if (!(key in values)) throw Error(`Unknown template key ${key}`); return values[key]; });
   await mkdir(path.join(root, 'dist'), {recursive:true});

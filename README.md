@@ -13,9 +13,9 @@
 - `npm run dev`: http://127.0.0.1:4173 로컬 미리보기.
 - `npm test`: 버전 순서, 다운로드 메타데이터, 링크 및 애셋 검사.
 - `npm run build`: `dist/` 생성. 공지와 링크는 서버에서 미리 생성되어 JavaScript 없이 동작합니다.
-- `src.html`: 페이지 구성, `public/style.css`: 반응형 디자인.
+- `src.html`: 페이지 구성, `public/style.css`: 반응형 디자인. `public/site.js`는 회전 체험, 탭 전환, 이미지 확대를 담당합니다.
 - `content/releases.json`: 버전, 날짜, 공지, 다운로드 URL/크기/SHA-256의 단일 관리 지점. 가장 최신 버전을 맨 위에 둡니다.
-- `public/assets`: 게임의 기존 도트 애셋과 격리 QA 화면. 사용한 글꼴의 라이선스를 함께 포함합니다. 합성 소개 연출과 실행 화면을 구분해 표시합니다.
+- `public/assets`: 게임의 고양이 회전 스프라이트와 검증 화면, Siriai 로고, Inter Tight 및 Noto Sans KR. 사용한 글꼴의 라이선스를 함께 포함합니다. 합성 소개 연출과 실행 화면을 구분해 표시합니다.
 
 ## Git + Vercel 적합도
 

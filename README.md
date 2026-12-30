@@ -21,7 +21,7 @@
 
 공지/다운로드 안내는 로그인·DB·서버 함수가 필요 없는 정적 콘텐츠이므로 Git과 Vercel에 적합합니다. Git으로 공지 변경을 검토하고, Vercel Git 연동으로 main 배포와 브랜치 미리보기를 관리합니다. Framework preset은 Other, Build command는 `npm run build`, Output directory는 `dist`입니다.
 
-게임 ZIP은 약 160MB이므로 Vercel 빌드 및 웹 Git 저장소와 분리해 공개 GitHub Releases에서 제공합니다. 게임 소스를 공개할 필요 없이 웹 저장소에 ZIP 자산만 게시할 수 있습니다. GitHub release 개별 파일 한도는 2GiB입니다. Vercel Hobby는 개인 비상업적 용도에 한정되므로 상업화 시 요금제 재검토가 필요합니다.
+게임 설치 파일과 원본 ZIP은 각각 약 178MB이므로 Vercel 빌드 및 웹 Git 저장소와 분리해 공개 GitHub Releases에서 제공합니다. 게임 소스를 공개할 필요 없이 웹 저장소에 ZIP 자산만 게시할 수 있습니다. GitHub release 개별 파일 한도는 2GiB입니다. Vercel Hobby는 개인 비상업적 용도에 한정되므로 상업화 시 요금제 재검토가 필요합니다.
 
 공식 참고: https://vercel.com/docs/git / https://vercel.com/docs/plans/hobby / https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases
 
@@ -30,11 +30,15 @@
 1. 게임 프로젝트에서 VERSION.txt/CHANGELOG.md와 빌드를 갱신하고 해당 버전 QA를 완료합니다. 이 저장소의 사이트 검사는 게임 QA를 대체하지 않습니다.
 2. `content/releases.json` 맨 위에 공지를 추가합니다. 아직 파일이 공개되지 않았다면 `download: null`을 사용합니다. `preview`/`stable`을 명시하며 미출시 버전을 정식 출시로 표현하지 않습니다.
 3. Windows에서 `pwsh -File scripts/package-game.ps1 -GameRoot ../cat-power` 실행. 빌드 manifest의 실행 파일 및 애셋 해시를 검증하고 ZIP/체크섬/다운로드 메타데이터를 artifacts에 생성합니다. 과거 버전 ZIP은 덮어쓰지 않습니다.
-4. GitHub에 `v버전` release를 만들고 ZIP과 SHA256SUMS를 첨부합니다. 개발판은 prerelease로 게시합니다. 자동 생성되는 Source code ZIP은 게임 배포 파일이 아닙니다.
-5. 공개 다운로드가 정상인지 확인한 후 `artifacts/download-버전.json`의 객체를 해당 공지의 `download`에 넣습니다.
-6. `npm test`, `npm run build` 후 변경을 commit/push합니다. Vercel의 새 배포에서 공지와 다운로드 링크를 확인합니다. 별도 승인 병합이 필요한 경우 저장소 브랜치 보호를 설정합니다.
+4. 개발판은 Windows에서 Python 3.10 이상과 NSIS 3.13으로 설치 파일을 생성합니다. 아래의 ZIP 해시는 3단계에서 확인한 값을 씁니다.
 
-다운로드 URL은 버전 고정 주소를 사용하므로 사이트를 이전 커밋으로 롤백해도 그 버전의 파일과 해시가 일치합니다. 공개된 ZIP을 같은 버전 이름으로 교체하지 마세요. 새 버전을 발행하세요.
+   `python scripts/package-installer.py <ZIP경로> <ZIP의SHA256> <makensis.exe경로> artifacts`
+
+5. 현재 사용자 설치, 바로가기, 재설치, 제거 및 저장 보존을 검사한 뒤 GitHub prerelease에 설치 EXE와 체크섬을 올립니다. ZIP을 유지하는 경우 3단계 ZIP 메타데이터는 `archive`로 보관합니다.
+6. 공개된 설치 파일을 다시 내려받아 해시와 크기를 비교합니다. 해당 버전의 `download`에 `CatPower-v버전-Setup.exe`의 고정 URL, bytes, sha256을 기록합니다.
+7. `npm test`, `npm run build` 후 변경을 commit/push합니다. Vercel의 새 배포에서 공지와 다운로드 링크를 확인합니다. 별도 승인 병합이 필요한 경우 저장소 브랜치 보호를 설정합니다.
+
+다운로드 URL은 버전 고정 주소를 사용하므로 사이트를 이전 커밋으로 롤백해도 그 버전의 파일과 해시가 일치합니다. 공개된 설치 파일이나 ZIP을 같은 버전 이름으로 교체하지 마세요. 새 버전을 발행하세요.
 
 ## 공개 범위
 

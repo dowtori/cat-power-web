@@ -11,6 +11,11 @@ test('release metadata rejects unsafe and mismatched downloads', () => {
   bad.releases[0].download.url = `https://github.com/${data.repository}/releases/download/v0.4.2/CatPower-v0.4.2-windows.zip`;
   assert.throws(() => validate(bad), /download/);
 });
+test('the beta installer cannot silently revert to a ZIP', () => {
+  const bad = structuredClone(data);
+  bad.releases[0].download.url = `https://github.com/${data.repository}/releases/download/v${bad.releases[0].version}/CatPower-v${bad.releases[0].version}-windows.zip`;
+  assert.throws(() => validate(bad), /download/);
+});
 test('release ordering and versions protect the latest download', () => {
   const bad = structuredClone(data); bad.releases.reverse();
   assert.throws(() => validate(bad), /newest/);
@@ -35,6 +40,10 @@ test('build produces real assets, anchor targets and rendered release notes', as
   assert.match(html, /<header[\s\S]*siriai\.webp/);
   for (const {version} of data.releases) assert.ok(html.includes(`id="v${version}"`));
   assert.ok(!html.includes('<details open'));
+  assert.match(html, /<dialog id="notice"[\s\S]*디지털 서명/);
+  assert.equal(html.match(/class="notice-link"/g)?.length, 2);
+  assert.doesNotMatch(html, /\.txt|\.zip|ZIP/);
   const d = data.releases[0].download;
+  if (d) assert.ok(d.url.endsWith('-Setup.exe'));
   assert.ok(d ? html.includes(d.url) && html.includes(d.sha256) : html.includes('다운로드 파일을 준비하고 있어요.'));
 });

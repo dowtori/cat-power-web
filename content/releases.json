@@ -16,6 +16,11 @@
         "기존 친구·재화·장비·지역 기록·소리 설정을 이어받아요. 새 게임은 고양이 한 마리와 0 Wh부터 시작하며, 검토용 66명 데이터는 지급하지 않아요."
       ],
       "download": {
+        "url": "https://github.com/dowtori/cat-power-web/releases/download/v0.7.0/CatPower-v0.7.0-Setup.exe",
+        "bytes": 186840960,
+        "sha256": "d9debdd55593dac0419fef69081dc96c325c187c0af6c38c219d1d463474a296"
+      },
+      "archive": {
         "url": "https://github.com/dowtori/cat-power-web/releases/download/v0.7.0/CatPower-v0.7.0-windows.zip",
         "bytes": 186938023,
         "sha256": "60f77cb681a1643c6efa02907efdf28de0bdc4e275d7008db05c225003750d89"

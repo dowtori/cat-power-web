@@ -77,7 +77,7 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
   }
 })
 
-// Keep the native ZIP link and reveal the installation steps on this page.
+// Keep the native installer link and reveal the installation steps on this page.
 document.querySelector('.actions .download')?.addEventListener('click', e => {
   if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
     guide.querySelector('a[href="#download"]').click()
@@ -85,7 +85,7 @@ document.querySelector('.actions .download')?.addEventListener('click', e => {
 })
 
 const shots = [...document.querySelectorAll('.gallery a')]
-const dialog = document.querySelector('dialog')
+const dialog = document.querySelector('dialog[aria-labelledby="view-title"]')
 const [closeButton, previous, next] = dialog.querySelectorAll('button')
 let index = 0
 function view(i) {
@@ -114,4 +114,22 @@ dialog.onkeydown = e => {
 }
 dialog.onclick = e => {
   if (e.target === dialog) dialog.close()
+}
+
+// The full text stays on this page. With no dialog support, keep the guide links.
+const notice = document.getElementById('notice')
+if (notice.showModal) {
+  document.querySelectorAll('.notice-link').forEach(link => {
+    link.setAttribute('aria-haspopup', 'dialog')
+    link.onclick = event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      notice.showModal()
+      notice.scrollTop = 0
+    }
+  })
+  notice.querySelector('button').onclick = () => notice.close()
+  notice.onclick = event => {
+    if (event.target === notice) notice.close()
+  }
 }

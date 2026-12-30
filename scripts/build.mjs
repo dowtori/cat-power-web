@@ -15,9 +15,11 @@ export function validate(data) {
     previous = version; versions.add(release.version);
     if (!['preview', 'stable'].includes(release.channel) || !/^\d{4}-\d{2}-\d{2}$/.test(release.date)) throw Error('Invalid release metadata');
     if (!release.title || !release.summary || !release.changes?.length) throw Error('Release notes are required');
-    if (release.download) {
-      const d = release.download;
-      const expected = `https://github.com/${data.repository}/releases/download/v${release.version}/CatPower-v${release.version}-windows.zip`;
+    for (const [kind, d] of Object.entries({download:release.download, archive:release.archive})) {
+      if (!d) continue;
+      const suffix = release === data.releases[0] && kind === 'download' ? 'Setup.exe' :
+        (kind === 'download' && d.url?.endsWith('-Setup.exe') ? 'Setup.exe' : 'windows.zip');
+      const expected = `https://github.com/${data.repository}/releases/download/v${release.version}/CatPower-v${release.version}-${suffix}`;
       if (d.url !== expected || !/^[a-f0-9]{64}$/.test(d.sha256) || !Number.isSafeInteger(d.bytes) || d.bytes <= 0) throw Error('Invalid download URL, SHA256 or size');
     }
   }
@@ -38,11 +40,11 @@ export async function build() {
   const values = {
     BETA: latest.channel === 'preview' ? ' (beta)' : '',
     VERSION: latest.version, LABEL: label, BUTTON: button,
-    SIZE: download ? ` · ZIP ${(download.bytes / 1024 / 1024).toFixed(1)} MB` : '',
+    SIZE: download ? ` · EXE ${(download.bytes / 1024 / 1024).toFixed(1)} MB` : '',
     NOTES: notes, COUNT: data.releases.length,
     MAIL: 'mailto:sbsiriai@gmail.com?subject=' + encodeURIComponent(`[몰컴은 고양이를 싣고] v${latest.version} 플레이 의견`),
-    WARNING: latest.channel === 'preview' ? '코드 서명이 없는 개발판이라 Windows에서 실행 경고가 뜰 수 있어요.' : 'Windows에서 경고가 뜨면 먼저 다운로드 출처를 확인하세요.',
-    HASH: download ? `<details class="checksum"><summary>ZIP 파일 확인 · SHA-256</summary><code>${download.sha256}</code></details>` : ''
+    WARNING: latest.channel === 'preview' ? '서명 없는 개발판이라 Windows에서 경고가 뜰 수 있어요.' : 'Windows에서 경고가 뜨면 먼저 다운로드 출처를 확인하세요.',
+    HASH: download ? `<details class="checksum"><summary>설치 파일 확인 · SHA-256</summary><code>${download.sha256}</code></details>` : ''
   };
   html = html.replace(/\{\{([A-Z]+)\}\}/g, (_, key) => { if (!(key in values)) throw Error(`Unknown template key ${key}`); return values[key]; });
   await mkdir(path.join(root, 'dist'), {recursive:true});

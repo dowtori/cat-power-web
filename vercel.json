@@ -6,7 +6,7 @@
   "redirects": [{
     "source": "/",
     "has": [{ "type": "host", "value": "cat-power-web.vercel.app" }],
-    "destination": "https://cat.siriai.co.kr/",
+    "destination": "https://productlab-cat.siriai.co.kr/",
     "permanent": false
   }],
   "headers": [{ "source": "/(.*)", "headers": [

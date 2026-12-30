@@ -1,6 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
+  "regions": ["icn1"],
+  "rewrites": [{"source":"/inbox","destination":"/inbox.html"}],
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "redirects": [{

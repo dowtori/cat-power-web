@@ -22,10 +22,10 @@
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="wrap">
-  <a class="studio" href="https://siriai.co.kr/" aria-label="SIRIAI Lab 회사 홈페이지"><img src="/assets/siriai.webp" width="652" height="224" alt="Siriai">Lab</a>
+  <a class="studio" href="https://siriai.co.kr/" aria-label="SIRIAI Lab 홈페이지"><img src="/assets/siriai.webp" width="652" height="224" alt="Siriai">Lab</a>
   <nav aria-label="주 메뉴">
     <a href="#updates">업데이트 <span aria-hidden="true">↓</span></a>
-    <a href="{{MAIL}}">의견 보내기 <span aria-hidden="true">↗</span></a>
+    <button class="feedback-cta" data-feedback aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a6 6 0 0 1 6-6h6a6 6 0 0 1 6 6v4a6 6 0 0 1-6 6h-5l-6 3v-6a6 6 0 0 1-1-3z"/><path d="M7 11h2m2 0h2m2 0h2"/></svg>의견 보내기</button>
   </nav>
 </header>
 <main class="wrap" id="main">
@@ -89,6 +89,7 @@
           {{HASH}}
         </div>
         <ol>
+          <li>ZIP을 모두 풀고 <b>설치전 꼭 읽어주세요.txt</b>를 먼저 읽어주세요.</li>
           <li>업데이트 전에는 바탕화면 친구를 우클릭해 ‘종료’를 눌러주세요.</li>
           <li><b>CatPower-v{{VERSION}}-Setup.exe</b>를 열어 설치하거나 기존 버전을 업데이트하세요.</li>
           <li>바탕화면이나 시작 메뉴에서 <b>몰컴은 고양이를 싣고</b>를 실행하세요.</li>
@@ -104,7 +105,7 @@
       <h2>자주 묻는 질문</h2>
       <details><summary>이미 설치했는데 바로가기가 없어요.</summary><p>같은 버전의 설치 파일을 다시 열면 게임은 그대로 두고 바탕화면과 시작 메뉴의 바로가기를 복구해요. 평소에는 설치 파일 대신 바로가기로 실행하세요.</p></details>
       <details><summary>입력한 내용도 기록하나요?</summary><p>게임은 키보드와 스크롤 활동의 종류와 횟수만 사용해요. 입력 내용, 클립보드, 앱 사용 기록은 저장하지 않아요.</p></details>
-      <details><summary>Windows에서 경고가 뜨면 어떻게 하나요?</summary><p>{{WARNING}} <a href="#download">설치 안내</a>에서 설치 파일의 SHA-256 값을 확인하세요. 출처가 불분명하거나 값이 다르면 실행하지 마세요.</p></details>
+      <details><summary>Windows에서 경고가 뜨면 어떻게 하나요?</summary><p>{{WARNING}} <a href="#download">설치 안내</a>에서 ZIP 파일의 SHA-256 값을 확인하세요. 출처가 불분명하거나 값이 다르면 실행하지 마세요.</p></details>
       <details><summary>업데이트해도 이어서 할 수 있나요?</summary><p>같은 Windows 계정에서 0.1.2 이후 저장을 이어받아요. 업데이트 전에 <code>%LOCALAPPDATA%/CatPower/companion-reboot/save.json</code>을 복사해 두세요. 재설계 이전 1.x 저장은 호환되지 않아요.</p></details>
       <details><summary>고양이의 움직임을 멈출 수 있나요?</summary><p>설정에서 ‘움직임 줄이기’를 켜면 회전과 피버 연출이 멈춰요. 게임을 잠시 쉬려면 일시정지를 누르세요.</p></details>
     </section>
@@ -112,7 +113,7 @@
 </main>
 <footer class="wrap">
   <a href="https://siriai.co.kr/">제작 및 운영 <b>SIRIAI Lab</b></a>
-  <a href="{{MAIL}}">다음 업데이트에 바라는 점이 있나요? <b>의견 보내기 ↗</b></a>
+  <button class="feedback-cta" data-feedback aria-haspopup="dialog">의견 보내기 <span aria-hidden="true">↗</span></button>
 </footer>
 <dialog aria-labelledby="view-title">
   <div class="bar"><h2 id="view-title"></h2><button type="button" aria-label="닫기">×</button></div>
@@ -128,13 +129,35 @@
     <div class="notice-copy">
       <p>안녕하세요, SIRIAI Lab입니다.<br>여러분이 열심히 일하는 동안, 옆에서 고양이도 열심히 돕니다.</p>
       <p>다른 창에서 타자를 치거나 스크롤할 때도 고양이가 빙글빙글 돌아요. 게임은 활동의 종류와 횟수만 사용해요. 입력한 글자나 클립보드 내용, 사용한 앱 목록은 저장하지 않아요.</p>
+      <p>ZIP 파일을 모두 풀고 <b>설치전 꼭 읽어주세요.txt</b>를 읽은 뒤 <b>CatPower-v{{VERSION}}-Setup.exe</b>를 열어 주세요.</p>
       <h3>Windows에서 경고가 뜨나요?</h3>
       <p>아직 이 베타 버전에는 제작자를 확인할 수 있는 디지털 서명이 없어요. 다운로드하거나 처음 실행할 때 Windows에서 경고가 뜰 수 있어요.</p>
       <p><a href="https://productlab-cat.siriai.co.kr/">공식 홈페이지</a>에서 받은 파일인지 확인해 주세요. 출처가 불분명하거나 보안 프로그램이 위협을 감지했다면 실행하지 마세요. 회사 PC에서는 사내 보안 정책을 따라 주세요.</p>
-      <p>궁금한 점은 경고 문구와 함께 <a href="{{MAIL}}">sbsiriai@gmail.com</a>으로 보내주세요.</p>
+      <p>설치하다 막히셨나요? <button type="button" data-feedback="설치 문제" aria-haspopup="dialog">설치 문제 알려주기</button></p>
       <p>아직 서툰 저희 고양이, 모쪼록 잘 부탁드립니다.<br>오늘도 무사히 정시 퇴근하시길!</p>
       <p class="signoff">SIRIAI Lab 드림</p>
     </div>
+  </div>
+</dialog>
+<dialog id="feedback" aria-labelledby="feedback-title">
+  <div class="bar"><h2 id="feedback-title">의견 보내기</h2><button type="button" aria-label="의견 창 닫기">×</button></div>
+  <form method="dialog">
+    <fieldset>
+      <legend class="sr">의견 종류</legend>
+      <label><input type="radio" name="category" value="제안" checked>제안</label>
+      <label><input type="radio" name="category" value="설치 문제">설치 문제</label>
+      <label><input type="radio" name="category" value="오류">오류</label>
+      <label><input type="radio" name="category" value="기타">기타</label>
+    </fieldset>
+    <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
+    <textarea name="message" rows="5" aria-label="의견 내용" aria-describedby="feedback-help" required maxlength="1000" autofocus placeholder="버터냥과 지내며 어떤 점이 좋았거나 아쉬웠나요?"></textarea>
+    <div class="feedback-meta"><p id="feedback-help">개인정보는 적지 마세요. SIRIAI Lab만 읽어요.</p><span>0 / 1000</span></div>
+    <p role="alert"></p>
+    <button class="primary" type="submit">의견 보내기</button>
+  </form>
+  <div class="thanks" hidden>
+    <p>의견이 도착했어요.<br>다음 업데이트를 준비할 때 살펴볼게요.</p>
+    <button type="button" class="primary">닫기</button>
   </div>
 </dialog>
 </body>

@@ -158,3 +158,51 @@ body:has(dialog[open]){overflow:hidden}
  .notice-copy{padding:18px 20px 22px;font-size:14px}
 }
 @media(max-width:351px){.download-row{gap:2px;flex-direction:column}.actions{gap:4px}}
+
+.feedback-cta,.primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:6px;font-weight:650;padding:11px 18px;background:#ff662b;color:#17120e;min-height:44px}
+.feedback-cta:hover,.primary:hover,dialog .primary:hover{background:#ff8049;color:#17120e}
+#notice [data-feedback]{color:#a7390e;text-underline-offset:4px;text-decoration:underline;font-weight:600;border-radius:0}
+#feedback{width:min(92vw,520px);border-radius:12px;padding:22px 28px 28px;overscroll-behavior:contain}
+#feedback .bar{padding:0;margin:0 -10px 16px 0}
+#feedback h2{font-size:24px;font-weight:640;letter-spacing:-.05em}
+#feedback fieldset{margin:0 0 16px;border:0;display:flex;gap:7px;padding:0;flex-wrap:wrap}
+#feedback label{position:relative;border:1px solid #dadad7;border-radius:30px;padding:7px 15px;cursor:pointer;font-size:14px;font-weight:520}
+#feedback label:has(:checked){background:var(--ink);color:white;border-color:var(--ink)}
+#feedback label:has(:focus-visible){outline:2px solid #1457cf;outline-offset:2px}
+#feedback input[type=radio]{position:absolute;opacity:0;width:100%;height:100%;margin:0;inset:0;cursor:pointer}
+textarea,.inbox input{display:block;font:inherit;letter-spacing:inherit;padding:14px;width:100%;border:1px solid #bbb;border-radius:6px;resize:vertical;color:var(--ink)}
+textarea::placeholder{color:#717171}
+.feedback-meta{display:flex;justify-content:space-between;gap:12px;margin:8px 0 0;color:var(--ash);font-size:13px}
+.feedback-meta span{white-space:nowrap}
+#feedback .primary{width:100%;margin-top:20px}
+.primary:disabled{opacity:.6;cursor:progress}
+[role=alert]:not(:empty){color:#a32e04;margin-top:12px;font-size:14px}
+.thanks p{font-size:18px;margin:24px 0 12px}
+@media(max-width:540px){
+ .feedback-cta{padding:9px 12px;gap:5px}
+ #feedback{padding:14px 18px 20px}
+ #feedback h2{font-size:21px}
+ #feedback label{font-size:13px;padding:8px 12px}
+ .feedback-meta{font-size:12px}
+}
+@media(max-width:365px){
+ header nav a span,.feedback-cta svg{display:none}
+ #feedback fieldset{gap:5px}
+ #feedback label{padding:7px 9px}
+}
+
+.inbox{max-width:740px;padding-bottom:80px}
+.inbox header{margin-bottom:clamp(32px,8vw,80px)}
+.inbox>p,.inbox time{color:var(--ash);font-size:14px}
+.inbox h1{font-size:46px;margin:8px 0 40px}
+.inbox form{max-width:440px}
+.inbox input{margin:10px 0 18px}
+.inbox .bar{padding:0 0 12px;border-bottom:2px solid}
+.inbox .bar button{font-size:14px;width:auto}
+.inbox article{padding:22px 0;border-bottom:1px solid var(--line)}
+.inbox article strong{color:#a73500}
+.inbox time{float:right}
+.inbox article p{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px;line-height:1.75}
+.inbox #notes:only-child,.inbox #more,.inbox [role=status]{margin-top:24px}
+.inbox #notes{padding-top:10px}
+.inbox [role=alert]{color:#a73500}

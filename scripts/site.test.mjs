@@ -11,7 +11,7 @@ test('release metadata rejects unsafe and mismatched downloads', () => {
   bad.releases[0].download.url = `https://github.com/${data.repository}/releases/download/v0.4.2/CatPower-v0.4.2-windows.zip`;
   assert.throws(() => validate(bad), /download/);
 });
-test('the beta installer cannot silently revert to a ZIP', () => {
+test('the beta download requires the installer and guide ZIP', () => {
   const bad = structuredClone(data);
   bad.releases[0].download.url = `https://github.com/${data.repository}/releases/download/v${bad.releases[0].version}/CatPower-v${bad.releases[0].version}-windows.zip`;
   assert.throws(() => validate(bad), /download/);
@@ -29,7 +29,9 @@ test('build produces real assets, anchor targets and rendered release notes', as
   assert.ok(!html.includes('{{'));
   assert.ok(html.includes('lang="ko"'));
   assert.ok(html.includes('<link rel="canonical" href="https://productlab-cat.siriai.co.kr/">'));
-  assert.match(html, /<footer[\s\S]*SIRIAI Lab[\s\S]*mailto:/);
+  assert.match(html, /<footer[\s\S]*SIRIAI Lab[\s\S]*data-feedback/);
+  assert.doesNotMatch(html, /mailto:|@gmail/);
+  assert.match(html, /<header[\s\S]*data-feedback[\s\S]*의견 보내기/);
   for (const pattern of [/<title>(.*?)<\/title>/, /og:title" content="(.*?)"/, /<h1[^>]*>(.*?)<\/h1>/]) {
     const title = html.match(pattern)[1].replace(/<[^>]*>/g, '');
     assert.equal(title.includes('(beta)'), data.releases[0].channel === 'preview');
@@ -42,8 +44,9 @@ test('build produces real assets, anchor targets and rendered release notes', as
   assert.ok(!html.includes('<details open'));
   assert.match(html, /<dialog id="notice"[\s\S]*디지털 서명/);
   assert.equal(html.match(/class="notice-link"/g)?.length, 2);
-  assert.doesNotMatch(html, /\.txt|\.zip|ZIP/);
+  assert.match(html, /설치전 꼭 읽어주세요\.txt/);
+  assert.match(html, /ZIP 파일 확인/);
   const d = data.releases[0].download;
-  if (d) assert.ok(d.url.endsWith('-Setup.exe'));
+  if (d) assert.ok(d.url.endsWith('-Setup.zip') && !html.includes(data.releases[0].installer.url));
   assert.ok(d ? html.includes(d.url) && html.includes(d.sha256) : html.includes('다운로드 파일을 준비하고 있어요.'));
 });

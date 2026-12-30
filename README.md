@@ -1,6 +1,6 @@
 # 몰컴은 고양이를 싣고 웹사이트 · SIRIAI Lab
 
-버전 공지와 Windows 개발판 다운로드를 제공하는 한국어 정적 사이트입니다. 웹 코드와 공개용 애셋만 관리하며 게임 소스/개인 저장/QA 로그/게임 ZIP은 Git에 넣지 않습니다.
+버전 공지와 Windows 개발판 다운로드를 제공하는 한국어 사이트입니다. 웹 코드, 의견함 API와 공개용 애셋을 관리하며 게임 소스/개인 저장/QA 로그/게임 ZIP은 Git에 넣지 않습니다.
 
 - 공개 웹사이트: https://productlab-cat.siriai.co.kr
 - Git 저장소: https://github.com/dowtori/cat-power-web
@@ -9,13 +9,17 @@
 
 ## 구성과 실행
 
-- Node.js 22 이상, 외부 런타임 의존성 없음.
+- Node.js 22 이상, `npm ci`로 의존성 설치.
 - `npm run dev`: http://127.0.0.1:4173 로컬 미리보기.
 - `npm test`: 버전 순서, 다운로드 메타데이터, 링크 및 애셋 검사.
 - `npm run build`: `dist/` 생성. 공지와 링크는 서버에서 미리 생성되어 JavaScript 없이 동작합니다.
 - `src.html`: 페이지 구성, `public/style.css`: 반응형 디자인. `public/site.js`는 회전 체험, 탭 전환, 이미지 확대를 담당합니다.
 - `content/releases.json`: 버전, 날짜, 공지, 다운로드 URL/크기/SHA-256의 단일 관리 지점. 가장 최신 버전을 맨 위에 둡니다.
 - `public/assets`: 게임의 고양이 회전 스프라이트와 검증 화면, Siriai 로고, Inter Tight 및 Noto Sans KR. 사용한 글꼴의 라이선스를 함께 포함합니다. 합성 소개 연출과 실행 화면을 구분해 표시합니다.
+
+## 비공개 의견함
+
+의견은 프로덕션의 비공개 Vercel Blob에 저장합니다. /inbox에서 관리자 키로 로그인합니다. 서버에는 키 원문 대신 CAT_INBOX_HASH(임의 키의 SHA-256 소문자 hex)를 설정합니다. 키 교체 및 재배포 시 기존 세션도 만료됩니다. 키와 저장소 인증값은 소스에 넣지 않습니다. 로컬 미리보기는 정적 화면만 제공합니다.
 
 ## Git + Vercel 적합도
 
@@ -34,8 +38,8 @@
 
    `python scripts/package-installer.py <ZIP경로> <ZIP의SHA256> <makensis.exe경로> artifacts`
 
-5. 현재 사용자 설치, 바로가기, 재설치, 제거 및 저장 보존을 검사한 뒤 GitHub prerelease에 설치 EXE와 체크섬을 올립니다. ZIP을 유지하는 경우 3단계 ZIP 메타데이터는 `archive`로 보관합니다.
-6. 공개된 설치 파일을 다시 내려받아 해시와 크기를 비교합니다. 해당 버전의 `download`에 `CatPower-v버전-Setup.exe`의 고정 URL, bytes, sha256을 기록합니다.
+5. 설치 EXE 메타데이터를 installer에, 원본 ZIP을 archive에 기록합니다. python scripts/package-download.py artifacts로 안내문을 넣은 Setup.zip을 만들고 출력된 값을 download에 기록합니다.
+6. 세 파일을 GitHub Release에 올린 뒤 각 파일의 크기와 해시를 확인합니다.
 7. `npm test`, `npm run build` 후 변경을 commit/push합니다. Vercel의 새 배포에서 공지와 다운로드 링크를 확인합니다. 별도 승인 병합이 필요한 경우 저장소 브랜치 보호를 설정합니다.
 
 다운로드 URL은 버전 고정 주소를 사용하므로 사이트를 이전 커밋으로 롤백해도 그 버전의 파일과 해시가 일치합니다. 공개된 설치 파일이나 ZIP을 같은 버전 이름으로 교체하지 마세요. 새 버전을 발행하세요.

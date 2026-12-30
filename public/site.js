@@ -133,3 +133,76 @@ if (notice.showModal) {
     if (event.target === notice) notice.close()
   }
 }
+
+const feedback = document.querySelector('#feedback')
+const form = feedback.querySelector('form')
+const message = form.elements.message
+const submit = form.querySelector('.primary')
+const error = form.querySelector('[role=alert]')
+const thanks = feedback.querySelector('.thanks')
+const count = form.querySelector('.feedback-meta span')
+const prompts = {
+  '제안':message.placeholder,
+  '설치 문제':'어느 단계에서 멈췄나요? 경고 문구도 알려주시면 도움이 돼요.',
+  '오류':'어떤 행동을 했을 때 무슨 일이 생겼나요?',
+  '기타':'버터냥에게 전하고 싶은 말을 남겨주세요.'
+}
+function updatePrompt() {
+  message.placeholder = prompts[form.elements.category.value]
+}
+form.onchange = updatePrompt
+message.oninput = () => {
+  count.textContent = message.value.length + ' / 1000'
+  error.textContent = ''
+}
+document.querySelectorAll('[data-feedback]').forEach(button => {
+  button.onclick = () => {
+    if (notice.open) notice.close()
+    if (!message.value && !submit.disabled) {
+      form.elements.category.value = button.dataset.feedback || '제안'
+      updatePrompt()
+    }
+    feedback.showModal()
+  }
+})
+feedback.querySelector('.bar button').onclick = thanks.querySelector('button').onclick = () => feedback.close()
+feedback.onclose = () => {
+  if (thanks.hidden) return
+  thanks.hidden = true
+  form.hidden = false
+}
+form.onsubmit = async event => {
+  event.preventDefault()
+  if (submit.disabled) return
+  if (!message.value.trim()) {
+    error.textContent = '내용을 입력해 주세요.'
+    message.focus()
+    return
+  }
+  const body = JSON.stringify(Object.fromEntries(new FormData(form)))
+  error.textContent = ''
+  form.querySelector('fieldset').disabled = message.readOnly = submit.disabled = true
+  submit.textContent = '보내는 중…'
+  try {
+    const res = await fetch('/api/feedback', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body, signal:AbortSignal.timeout(15000)
+    })
+    if (res.status === 429) {
+      error.textContent = '방금 의견을 받았어요. 15초 뒤에 다시 보내주세요.'
+      return
+    }
+    if (res.status !== 201 || !(await res.json()).ok) throw Error()
+    form.reset()
+    message.oninput()
+    if (feedback.open) {
+      form.hidden = true
+      thanks.hidden = false
+      thanks.querySelector('button').focus()
+    }
+  } catch {
+    error.textContent = '접수를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.'
+  } finally {
+    form.querySelector('fieldset').disabled = message.readOnly = submit.disabled = false
+    submit.textContent = '의견 보내기'
+  }
+}

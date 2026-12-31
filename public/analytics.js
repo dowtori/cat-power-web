@@ -25,13 +25,14 @@
       analytics_storage: 'granted', ad_storage: 'denied',
       ad_user_data: 'denied', ad_personalization: 'denied'
     })
-    window.gtag('js', new Date())
-    window.gtag('config', ga, {
+    window.gtag('set', {
       page_location: location.origin + location.pathname,
       page_referrer: document.referrer ? new URL(document.referrer).origin : '',
-      cookie_domain: 'none', cookie_prefix: 'cat',
+      cookie_domain: location.hostname, cookie_prefix: 'cat',
       allow_google_signals: false, allow_ad_personalization_signals: false
     })
+    window.gtag('js', new Date())
+    window.gtag('config', ga)
     load('https://www.googletagmanager.com/gtag/js?id=' + ga)
 
     window.clarity = function () { (window.clarity.q ||= []).push(arguments) }
@@ -45,8 +46,9 @@
     window.clarity?.('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' })
     for (const cookie of document.cookie.split('; ')) {
       const name = cookie.split('=')[0]
-      if (/^(cat_ga($|_)|_clck$|_clsk$)/.test(name)) {
+      if (/^((cat)?_ga($|_D399CNVN6H$)|_clck$|_clsk$)/.test(name)) {
         document.cookie = name + '=; Path=/; Max-Age=0'
+        document.cookie = name + '=; Path=/; Max-Age=0; Domain=' + location.hostname
       }
     }
     location.reload()

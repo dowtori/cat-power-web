@@ -30,10 +30,11 @@ export async function build() {
   const data = JSON.parse(await readFile(path.join(root, 'content/releases.json'), 'utf8'));
   validate(data);
   const latest = data.releases[0];
-  const download = latest.download;
+  const store = 'https://apps.microsoft.com/detail/9PLGG1BD26SK';
+  const installer = 'https://get.microsoft.com/installer/download/9PLGG1BD26SK?referrer=appbadge&source=productlab-cat.siriai.co.kr';
   const label = latest.channel === 'preview' ? '개발판' : '정식 버전';
   let html = await readFile(path.join(root, 'src.html'), 'utf8');
-  const button = download ? `<a class="download" href="${escape(download.url)}"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 0h7.35v7.35H0zM8.65 0H16v7.35H8.65zM0 8.65h7.35V16H0zM8.65 8.65H16V16H8.65z"/></svg>Windows 다운로드 <span aria-hidden="true">↓</span></a>` : '<p>다운로드 파일을 준비하고 있어요.</p>';
+  const button = `<a class="download" href="${store}" data-installer="${escape(installer)}"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 0h7.35v7.35H0zM8.65 0H16v7.35H8.65zM0 8.65h7.35V16H0zM8.65 8.65H16V16H8.65z"/></svg>무료로 설치하기 <span aria-hidden="true">↓</span></a>`;
   const notes = data.releases.map(r => `<details id="v${r.version}">
         <summary><b>v${r.version}</b> ${escape(r.title)} <time datetime="${r.date}">${r.date.replaceAll('-', '.')}</time></summary>
         <p>${escape(r.summary)}</p>
@@ -42,16 +43,14 @@ export async function build() {
   const values = {
     BETA: latest.channel === 'preview' ? ' (beta)' : '',
     VERSION: latest.version, LABEL: label, BUTTON: button,
-    SIZE: download ? ` · ZIP ${(download.bytes / 1024 / 1024).toFixed(1)} MB` : '',
-    NOTES: notes, COUNT: data.releases.length,
-    WARNING: latest.channel === 'preview' ? '서명 없는 개발판이라 Windows에서 경고가 뜰 수 있어요.' : 'Windows에서 경고가 뜨면 먼저 다운로드 출처를 확인하세요.',
-    HASH: download ? `<details class="checksum"><summary>ZIP 파일 확인 · SHA-256</summary><code>${download.sha256}</code></details>` : ''
+    STORE: store,
+    NOTES: notes, COUNT: data.releases.length
   };
   html = html.replace(/\{\{([A-Z]+)\}\}/g, (_, key) => { if (!(key in values)) throw Error(`Unknown template key ${key}`); return values[key]; });
   await mkdir(path.join(root, 'dist'), {recursive:true});
   await cp(path.join(root, 'public'), path.join(root, 'dist'), {recursive:true});
   await writeFile(path.join(root, 'dist/index.html'), html);
   await writeFile(path.join(root, 'dist/releases.json'), JSON.stringify(data, null, 2));
-  console.log(`Built site: v${latest.version}, ${download ? 'download ready' : 'download pending'}`);
+  console.log(`Built site: v${latest.version}, Microsoft Store`);
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await build();

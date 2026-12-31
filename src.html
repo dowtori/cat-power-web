@@ -35,7 +35,7 @@
       <p class="lead">타이핑하고 스크롤할 때마다 고양이가 빙글빙글.<br>모은 전기로 바탕화면에 친구들을 불러보세요.</p>
       <div class="actions">
         <div class="download-row">{{BUTTON}} <a class="notice-link" href="#download"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8.25"/><path d="M10 9v6M10 5v2"/></svg><span>실행 전 안내</span></a></div>
-        <p class="meta">v{{VERSION}}{{SIZE}}<span>{{WARNING}}</span></p>
+        <p class="meta">Windows 10/11 · x64 · <a class="store-page" href="{{STORE}}">Microsoft Store에서 보기 ↗</a></p>
       </div>
     </div>
     <div class="play">
@@ -84,15 +84,13 @@
       <div class="install">
         <div>
           <h3>Windows용 {{LABEL}} v{{VERSION}}</h3>
-          <p>.NET Framework 4.x 필요 · macOS 및 모바일 미지원</p>
-          <p>{{WARNING}}</p>
-          {{HASH}}
+          <p>Windows 10 버전 1903 이상 · Windows 11 · x64</p>
+          <p>다운로드가 시작되지 않으면 <a class="store-page" href="{{STORE}}">Microsoft Store에서 설치하세요 ↗</a></p>
         </div>
         <ol>
-          <li>ZIP을 모두 풀고 <b>설치전 꼭 읽어주세요.txt</b>를 먼저 읽어주세요.</li>
-          <li>업데이트 전에는 바탕화면 친구를 우클릭해 ‘종료’를 눌러주세요.</li>
-          <li><b>CatPower-v{{VERSION}}-Setup.exe</b>를 열어 설치하거나 기존 버전을 업데이트하세요.</li>
-          <li>바탕화면이나 시작 메뉴에서 <b>몰컴은 고양이를 싣고</b>를 실행하세요.</li>
+          <li>‘무료로 설치하기’를 눌러 Microsoft 설치 파일을 받으세요.</li>
+          <li>받은 파일을 열고 안내에 따라 설치하세요.</li>
+          <li>시작 메뉴에서 <b>몰컴은 고양이를 싣고 (beta)</b>를 열어 주세요.</li>
         </ol>
       </div>
       <div class="download-row">{{BUTTON}} <a class="notice-link" href="#download"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8.25"/><path d="M10 9v6M10 5v2"/></svg><span>실행 전 안내</span></a></div>
@@ -103,10 +101,10 @@
     </section>
     <section id="faq">
       <h2>자주 묻는 질문</h2>
-      <details><summary>이미 설치했는데 바로가기가 없어요.</summary><p>같은 버전의 설치 파일을 다시 열면 게임은 그대로 두고 바탕화면과 시작 메뉴의 바로가기를 복구해요. 평소에는 설치 파일 대신 바로가기로 실행하세요.</p></details>
+      <details><summary>설치 후 어디서 실행하나요?</summary><p>Windows 시작 메뉴에서 ‘몰컴은 고양이를 싣고’를 검색하세요. 실행하면 화면 한쪽에 버터냥이 나타나요. 두 번 누르면 작업실이 열려요.</p></details>
       <details><summary>입력한 내용도 기록하나요?</summary><p>게임은 키보드와 스크롤 활동의 종류와 횟수만 사용해요. 입력 내용, 클립보드, 앱 사용 기록은 저장하지 않아요.</p></details>
-      <details><summary>Windows에서 경고가 뜨면 어떻게 하나요?</summary><p>{{WARNING}} <a href="#download">설치 안내</a>에서 ZIP 파일의 SHA-256 값을 확인하세요. 출처가 불분명하거나 값이 다르면 실행하지 마세요.</p></details>
-      <details><summary>업데이트해도 이어서 할 수 있나요?</summary><p>같은 Windows 계정에서 0.1.2 이후 저장을 이어받아요. 업데이트 전에 <code>%LOCALAPPDATA%/CatPower/companion-reboot/save.json</code>을 복사해 두세요. 재설계 이전 1.x 저장은 호환되지 않아요.</p></details>
+      <details><summary>다운로드가 시작되지 않아요.</summary><p><a class="store-page" href="{{STORE}}">Microsoft Store 게임 페이지</a>에서 게시자 SIRIAI를 확인하고 설치하세요. 회사 PC에서는 사내 보안 정책을 따라 주세요.</p></details>
+      <details><summary>예전 버전에서 옮기려면 어떻게 하나요?</summary><p>기존 게임을 종료하고 <code>%LOCALAPPDATA%/CatPower/companion-reboot/save.json</code>을 따로 복사해 두세요. 스토어 버전은 별도로 설치됩니다. 친구와 진행 기록을 확인할 때까지 기존 저장 파일을 보관하세요.</p></details>
       <details><summary>고양이의 움직임을 멈출 수 있나요?</summary><p>설정에서 ‘움직임 줄이기’를 켜면 회전과 피버 연출이 멈춰요. 게임을 잠시 쉬려면 일시정지를 누르세요.</p></details>
     </section>
   </div>
@@ -130,10 +128,9 @@
     <div class="notice-copy">
       <p>안녕하세요, SIRIAI Lab입니다.<br>여러분이 열심히 일하는 동안, 옆에서 고양이도 열심히 돕니다.</p>
       <p>다른 창에서 타자를 치거나 스크롤할 때도 고양이가 빙글빙글 돌아요. 게임은 활동의 종류와 횟수만 사용해요. 입력한 글자나 클립보드 내용, 사용한 앱 목록은 저장하지 않아요.</p>
-      <p>ZIP 파일을 모두 풀고 <b>설치전 꼭 읽어주세요.txt</b>를 읽은 뒤 <b>CatPower-v{{VERSION}}-Setup.exe</b>를 열어 주세요.</p>
-      <h3>Windows에서 경고가 뜨나요?</h3>
-      <p>아직 이 베타 버전에는 제작자를 확인할 수 있는 디지털 서명이 없어요. 다운로드하거나 처음 실행할 때 Windows에서 경고가 뜰 수 있어요.</p>
-      <p><a href="https://productlab-cat.siriai.co.kr/">공식 홈페이지</a>에서 받은 파일인지 확인해 주세요. 출처가 불분명하거나 보안 프로그램이 위협을 감지했다면 실행하지 마세요. 회사 PC에서는 사내 보안 정책을 따라 주세요.</p>
+      <h3>Microsoft Store에서 무료로 설치해요.</h3>
+      <p>Microsoft가 디지털 서명한 설치 파일을 열어 주세요. 게임 게시자는 SIRIAI입니다. <a class="store-page" href="{{STORE}}">스토어에서 직접 설치하기 ↗</a></p>
+      <p>기존 버전이 있다면 게임을 종료하고 저장 파일을 백업하세요. 자세한 내용은 ‘자주 묻는 질문’에서 확인할 수 있어요.</p>
       <p>설치하다 막히셨나요? <button type="button" data-feedback="설치 문제" aria-haspopup="dialog">설치 문제 알려주기</button></p>
       <p>아직 서툰 저희 고양이, 모쪼록 잘 부탁드립니다.<br>오늘도 무사히 정시 퇴근하시길!</p>
       <p class="signoff">SIRIAI Lab 드림</p>

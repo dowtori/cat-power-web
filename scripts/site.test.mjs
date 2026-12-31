@@ -44,9 +44,7 @@ test('build produces real assets, anchor targets and rendered release notes', as
   assert.ok(!html.includes('<details open'));
   assert.match(html, /<dialog id="notice"[\s\S]*디지털 서명/);
   assert.equal(html.match(/class="notice-link"/g)?.length, 2);
-  assert.match(html, /설치전 꼭 읽어주세요\.txt/);
-  assert.match(html, /ZIP 파일 확인/);
-  const d = data.releases[0].download;
-  if (d) assert.ok(d.url.endsWith('-Setup.zip') && !html.includes(data.releases[0].installer.url));
-  assert.ok(d ? html.includes(d.url) && html.includes(d.sha256) : html.includes('다운로드 파일을 준비하고 있어요.'));
+  assert.doesNotMatch(html, /Setup\.exe|Setup\.zip|ZIP 파일|서명 없는|github\.com\/dowtori/);
+  assert.equal(html.match(/data-installer="https:\/\/get\.microsoft\.com\/installer\/download\/9PLGG1BD26SK/g)?.length, 2);
+  assert.match(html, /href="https:\/\/apps\.microsoft\.com\/detail\/9PLGG1BD26SK"/);
 });

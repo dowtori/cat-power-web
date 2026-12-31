@@ -206,3 +206,5 @@ textarea::placeholder{color:#717171}
 .inbox #notes:only-child,.inbox #more,.inbox [role=status]{margin-top:24px}
 .inbox #notes{padding-top:10px}
 .inbox [role=alert]{color:#a73500}
+
+.store-page{text-decoration:underline;text-underline-offset:3px}

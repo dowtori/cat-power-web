@@ -77,9 +77,15 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
   }
 })
 
-// Keep the native installer link and reveal the installation steps on this page.
+// Windows gets Microsoft's signed web installer. Other platforms and no-JS visits get the Store page.
+const windowsDesktop = navigator.userAgentData?.platform === 'Windows' || /Windows NT 10\./.test(navigator.userAgent)
+if (windowsDesktop) {
+  document.querySelectorAll('.download').forEach(link => { link.href = link.dataset.installer })
+} else {
+  document.querySelectorAll('.download').forEach(link => { link.textContent = 'Microsoft Store에서 보기 ↗' })
+}
 document.querySelector('.actions .download')?.addEventListener('click', e => {
-  if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+  if (windowsDesktop && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
     guide.querySelector('a[href="#download"]').click()
   }
 })

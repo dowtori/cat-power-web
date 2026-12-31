@@ -18,6 +18,7 @@
   <link rel="preload" href="/assets/cat-roll.png" as="image">
   <link rel="stylesheet" href="/style.css">
   <script defer src="/site.js"></script>
+  <script defer src="/analytics.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -52,6 +53,10 @@
       <span class="sr" role="status"></span>
     </div>
   </section>
+  <aside id="analytics-choice" aria-label="방문 분석 설정" hidden>
+    <p>사이트 개선을 위해 GA4와 Clarity로 방문 통계와 클릭·스크롤 기록을 수집하고 세션을 재생해도 될까요? <a href="/privacy.html#analytics" target="_blank" rel="noopener">자세히</a></p>
+    <div><button type="button" value="no">거절</button><button type="button" value="yes">허용</button></div>
+  </aside>
   <div class="guide">
     <nav class="tabs" aria-label="게임 정보">
       <a href="#about">게임 화면<sup>3</sup></a>
@@ -111,7 +116,9 @@
 </main>
 <footer class="wrap">
   <a href="https://siriai.co.kr/">제작 및 운영 <b>SIRIAI Lab</b></a>
-  <a href="/privacy.html">개인정보 처리방침</a>
+  <div class="privacy-links"><a href="/privacy.html">개인정보 처리방침</a>
+    <button type="button" id="analytics-settings" aria-controls="analytics-choice" hidden>분석 설정</button>
+  </div>
   <button class="feedback-cta" data-feedback aria-haspopup="dialog">의견 보내기 <span aria-hidden="true">↗</span></button>
 </footer>
 <dialog aria-labelledby="view-title">
@@ -137,7 +144,7 @@
     </div>
   </div>
 </dialog>
-<dialog id="feedback" aria-labelledby="feedback-title">
+<dialog id="feedback" data-clarity-mask="true" aria-labelledby="feedback-title">
   <div class="bar"><h2 id="feedback-title">의견 보내기</h2><button type="button" aria-label="의견 창 닫기">×</button></div>
   <form method="dialog">
     <fieldset>
@@ -148,7 +155,7 @@
       <label><input type="radio" name="category" value="기타">기타</label>
     </fieldset>
     <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
-    <textarea name="message" rows="5" aria-label="의견 내용" aria-describedby="feedback-help" required maxlength="1000" autofocus placeholder="버터냥과 지내며 어떤 점이 좋았거나 아쉬웠나요?"></textarea>
+    <textarea data-clarity-mask="true" name="message" rows="5" aria-label="의견 내용" aria-describedby="feedback-help" required maxlength="1000" autofocus placeholder="버터냥과 지내며 어떤 점이 좋았거나 아쉬웠나요?"></textarea>
     <div class="feedback-meta"><p id="feedback-help">개인정보는 적지 마세요. SIRIAI Lab만 읽어요.</p><span>0 / 1000</span></div>
     <p role="alert"></p>
     <button class="primary" type="submit">의견 보내기</button>

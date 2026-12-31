@@ -6,6 +6,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 let turns = 0, timer, frame = 0
 function spin(direction) {
   if (timer) return
+  document.dispatchEvent(new Event('cat-spin'))
   const finish = () => {
     timer = null
     roll.removeAttribute('data-spinning')
@@ -198,6 +199,7 @@ form.onsubmit = async event => {
       return
     }
     if (res.status !== 201 || !(await res.json()).ok) throw Error()
+    document.dispatchEvent(new Event('feedback-saved'))
     form.reset()
     message.oninput()
     if (feedback.open) {

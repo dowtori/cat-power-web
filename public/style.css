@@ -211,10 +211,16 @@ textarea::placeholder{color:#717171}
 
 .privacy-links{display:flex;align-items:center;gap:18px}
 #analytics-settings:hover{color:#b03908}
-#analytics-choice{position:fixed;bottom:16px;right:var(--gap);z-index:5;width:min(400px,100% - 2 * var(--gap));padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 28px #20130713;font-size:14px}
-#analytics-choice a{text-decoration:underline;text-underline-offset:3px;color:var(--ash)}
-#analytics-choice div{display:flex;gap:8px;margin-top:12px}
-#analytics-choice button{flex:1;border:1px solid var(--line);border-radius:8px;min-height:40px;font-weight:550}
-#analytics-choice button:hover,#analytics-choice button[aria-pressed=true]{background:#fff4eb;border-color:var(--accent);color:#9c3005}
-@media(max-width:600px){#analytics-choice{font-size:13px;padding:12px 14px;bottom:8px;right:10px;width:calc(100% - 20px)}}
-@media(max-width:850px),(max-height:600px){#analytics-choice:not(.reopened){position:static;width:100%;margin:0 auto 24px;box-shadow:none}}
+#analytics-choice{width:min(92vw,410px);border-radius:15px;padding:18px 22px 22px}
+#analytics-choice .bar{padding:0;margin:-4px -10px 0 0}
+#analytics-choice p,.metric-note,#activity-state{font-size:14px;color:var(--ash);margin:8px 0 16px}
+#analytics-choice a,.metric-note a{text-decoration:underline;text-underline-offset:3px}
+#analytics-choice form>button{display:block;width:100%;border:1px solid var(--line);border-radius:8px;font-size:15px;padding:11px;margin-top:8px}
+#analytics-choice [aria-pressed=true]{background:#fff4eb;border-color:var(--accent);color:#9c3005}
+#activity{overflow:auto}
+#activity table{width:100%;border-collapse:collapse;font-size:14px;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+#activity :is(th,td){padding:10px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+#activity :is(th,td):first-child{text-align:left}
+#activity th{font-weight:500;color:var(--ash)}
+#activity tbody tr:first-child{background:#fff4eb;color:#9c3005;font-weight:600}
+.metric-note{margin:12px 0 38px}

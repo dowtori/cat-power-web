@@ -49,11 +49,11 @@ test('build produces real assets, anchor targets and rendered release notes', as
   assert.match(html, /href="https:\/\/apps\.microsoft\.com\/detail\/9PLGG1BD26SK"/);
 });
 
-test('only the landing page offers optional analytics and masks feedback', async () => {
+test('only the landing page offers footer analytics settings and masks feedback', async () => {
   const read = file => readFile(path.join(root, file), 'utf8');
   const home = await read('src.html');
   assert.ok(home.includes('defer src="/analytics.js"'));
-  assert.ok(home.includes('id="analytics-choice" aria-label="방문 분석 설정" hidden'));
+  assert.ok(home.includes('<dialog id="analytics-choice" aria-labelledby="analytics-title"'));
   assert.ok(home.includes('<dialog id="feedback" data-clarity-mask="true"'));
   assert.ok(home.includes('<textarea data-clarity-mask="true"'));
   for (const file of ['src.html', 'public/inbox.html', 'public/privacy.html']) {
@@ -62,6 +62,9 @@ test('only the landing page offers optional analytics and masks feedback', async
     if (file !== 'src.html') assert.ok(!html.includes('/analytics.js'));
   }
   const js = await read('public/analytics.js');
+  assert.doesNotMatch(home, /<aside id="analytics-choice"|실행 전 안내/);
+  assert.ok(js.includes("const storage = choice === 'yes' ? 'granted' : 'denied'"));
+  assert.ok(js.includes("if (basic && choice === 'basic') start()"));
   assert.doesNotMatch(js, /FormData|textarea|message\.value|innerText/);
   assert.ok(js.includes("if (choice === 'yes') start()"));
 });

@@ -4,7 +4,36 @@ const error = el('[role=alert]'), statusLine = el('[role=status]')
 const out = el('#logout'), more = el('#more'), key = el('#key')
 const time = new Intl.DateTimeFormat('ko-KR', {dateStyle:'medium', timeStyle:'short', timeZone:'Asia/Seoul'})
 let cursor = null
+const rows = el('#activity tbody')
+const metricsState = el('#activity-state')
+let version = 0
+async function showActivity() {
+  const current = ++version
+  metricsState.textContent = '집계 중…'
+  try {
+    const res = await fetch('/api/inbox', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:'activity'}),
+      signal:AbortSignal.timeout(15000)
+    })
+    if (!res.ok) throw Error()
+    const {days} = await res.json()
+    if (current !== version) return
+    rows.replaceChildren()
+    for (const day of days) {
+      const row = rows.insertRow()
+      row.insertCell().textContent = day.date.slice(5).replace('-', '/')
+      for (const name of ['page_view','demo_spin','install_click','store_click','feedback_submit']) {
+        row.insertCell().textContent = day[name].toLocaleString('ko-KR')
+      }
+    }
+    metricsState.textContent = ''
+  } catch {
+    if (current === version) metricsState.textContent = '통계를 불러오지 못했어요. 새로고침해 주세요.'
+  }
+}
 function lock() {
+  version++
+  rows.replaceChildren()
   panel.hidden = out.hidden = true
   notes.replaceChildren()
   cursor = null
@@ -45,7 +74,7 @@ async function request(action, append = false) {
     const page = await res.json()
     form.hidden = true
     out.hidden = panel.hidden = false
-    if (!append) notes.replaceChildren()
+    if (!append) { notes.replaceChildren(); showActivity() }
     page.notes.forEach(render)
     if (!notes.childElementCount) notes.textContent = '아직 도착한 의견이 없어요.'
     cursor = page.cursor

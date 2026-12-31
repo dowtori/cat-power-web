@@ -24,6 +24,15 @@
   </form>
   <p role="alert"></p>
   <section hidden>
+    <div class="bar"><h2>최근 7일</h2><span>한국 시간 · 횟수</span></div>
+    <div id="activity">
+      <table aria-label="날짜별 홈페이지 활동">
+        <thead><tr><th>날짜</th><th>조회</th><th>체험</th><th>설치 클릭</th><th>스토어 이동</th><th>의견 전송</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="activity-state"></p>
+    </div>
+    <p class="metric-note">조회와 클릭은 중복을 포함해요. 실제 설치 수는 <a href="https://partner.microsoft.com/en-us/dashboard/products/9PLGG1BD26SK/overview">Partner Center ↗</a>에서 확인하세요.</p>
     <div class="bar"><h2>받은 의견</h2><button id="refresh">새로고침 ↻</button></div>
     <div id="notes"></div>
     <button id="more" class="primary" hidden>이전 의견 더 보기</button>

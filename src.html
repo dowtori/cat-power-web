@@ -35,7 +35,7 @@
       <h1 id="title">몰컴은<br>고양이를 싣고<small>{{BETA}}</small></h1>
       <p class="lead">타이핑하고 스크롤할 때마다 고양이가 빙글빙글.<br>모은 전기로 바탕화면에 친구들을 불러보세요.</p>
       <div class="actions">
-        <div class="download-row">{{BUTTON}} <a class="notice-link" href="#download"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8.25"/><path d="M10 9v6M10 5v2"/></svg><span>실행 전 안내</span></a></div>
+        <div class="download-row">{{BUTTON}} <a class="notice-link" href="#download"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8.25"/><path d="M10 9v6M10 5v2"/></svg><span>설치 방법</span></a></div>
         <p class="meta">Windows 10/11 · x64 · <a class="store-page" href="{{STORE}}">Microsoft Store에서 보기 ↗</a></p>
       </div>
     </div>
@@ -53,10 +53,6 @@
       <span class="sr" role="status"></span>
     </div>
   </section>
-  <aside id="analytics-choice" aria-label="방문 분석 설정" hidden>
-    <p>사이트 개선을 위해 GA4와 Clarity로 방문 통계와 클릭·스크롤 기록을 수집하고 세션을 재생해도 될까요? <a href="/privacy.html#analytics" target="_blank" rel="noopener">자세히</a></p>
-    <div><button type="button" value="no">거절</button><button type="button" value="yes">허용</button></div>
-  </aside>
   <div class="guide">
     <nav class="tabs" aria-label="게임 정보">
       <a href="#about">게임 화면<sup>3</sup></a>
@@ -98,7 +94,7 @@
           <li>시작 메뉴에서 <b>몰컴은 고양이를 싣고 (beta)</b>를 열어 주세요.</li>
         </ol>
       </div>
-      <div class="download-row">{{BUTTON}} <a class="notice-link" href="#download"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8.25"/><path d="M10 9v6M10 5v2"/></svg><span>실행 전 안내</span></a></div>
+      <div class="download-row">{{BUTTON}} <a class="notice-link" href="#download"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8.25"/><path d="M10 9v6M10 5v2"/></svg><span>설치 방법</span></a></div>
     </section>
     <section id="updates">
       <h2>업데이트</h2>
@@ -108,7 +104,7 @@
       <h2>자주 묻는 질문</h2>
       <details><summary>설치 후 어디서 실행하나요?</summary><p>Windows 시작 메뉴에서 ‘몰컴은 고양이를 싣고’를 검색하세요. 실행하면 화면 한쪽에 버터냥이 나타나요. 두 번 누르면 작업실이 열려요.</p></details>
       <details><summary>입력한 내용도 기록하나요?</summary><p>게임은 키보드와 스크롤 활동의 종류와 횟수만 사용해요. 입력 내용, 클립보드, 앱 사용 기록은 저장하지 않아요.</p></details>
-      <details><summary>다운로드가 시작되지 않아요.</summary><p><a class="store-page" href="{{STORE}}">Microsoft Store 게임 페이지</a>에서 게시자 SIRIAI를 확인하고 설치하세요. 회사 PC에서는 사내 보안 정책을 따라 주세요.</p></details>
+      <details><summary>다운로드가 시작되지 않아요.</summary><p><a class="store-page" href="{{STORE}}">Microsoft Store 게임 페이지</a>에서 바로 설치할 수 있어요.</p></details>
       <details><summary>예전 버전에서 옮기려면 어떻게 하나요?</summary><p>기존 게임을 종료하고 <code>%LOCALAPPDATA%/CatPower/companion-reboot/save.json</code>을 따로 복사해 두세요. 스토어 버전은 별도로 설치됩니다. 친구와 진행 기록을 확인할 때까지 기존 저장 파일을 보관하세요.</p></details>
       <details><summary>고양이의 움직임을 멈출 수 있나요?</summary><p>설정에서 ‘움직임 줄이기’를 켜면 회전과 피버 연출이 멈춰요. 게임을 잠시 쉬려면 일시정지를 누르세요.</p></details>
     </section>
@@ -117,10 +113,19 @@
 <footer class="wrap">
   <a href="https://siriai.co.kr/">제작 및 운영 <b>SIRIAI Lab</b></a>
   <div class="privacy-links"><a href="/privacy.html">개인정보 처리방침</a>
-    <button type="button" id="analytics-settings" aria-controls="analytics-choice" hidden>분석 설정</button>
+    <button type="button" id="analytics-settings" aria-haspopup="dialog" aria-controls="analytics-choice" hidden>분석 설정</button>
   </div>
   <button class="feedback-cta" data-feedback aria-haspopup="dialog">의견 보내기 <span aria-hidden="true">↗</span></button>
 </footer>
+<dialog id="analytics-choice" aria-labelledby="analytics-title">
+  <form method="dialog">
+    <div class="bar"><h2 id="analytics-title">분석 설정</h2><button value="close" aria-label="닫기">×</button></div>
+    <p>방문과 클릭을 집계해요. 한국에서는 GA4와 Clarity가 쿠키 없이 페이지 이용을 분석해요. <a href="/privacy.html#analytics" target="_blank" rel="noopener">자세히</a></p>
+    <button value="basic">기본 · 쿠키 없이 집계</button>
+    <button value="yes">분석 쿠키와 세션 재생 허용</button>
+    <button value="no">분석 끄기</button>
+  </form>
+</dialog>
 <dialog aria-labelledby="view-title">
   <div class="bar"><h2 id="view-title"></h2><button type="button" aria-label="닫기">×</button></div>
   <img alt="">
@@ -129,18 +134,14 @@
 <dialog id="notice" aria-labelledby="notice-heading">
   <div class="notice-inner">
     <div class="bar">
-      <h2 id="notice-heading">실행 전 안내</h2>
+      <h2 id="notice-heading">설치 방법</h2>
       <button type="button" aria-label="안내 닫기" autofocus>×</button>
     </div>
     <div class="notice-copy">
-      <p>안녕하세요, SIRIAI Lab입니다.<br>여러분이 열심히 일하는 동안, 옆에서 고양이도 열심히 돕니다.</p>
-      <p>다른 창에서 타자를 치거나 스크롤할 때도 고양이가 빙글빙글 돌아요. 게임은 활동의 종류와 횟수만 사용해요. 입력한 글자나 클립보드 내용, 사용한 앱 목록은 저장하지 않아요.</p>
-      <h3>Microsoft Store에서 무료로 설치해요.</h3>
-      <p>Microsoft가 디지털 서명한 설치 파일을 열어 주세요. 게임 게시자는 SIRIAI입니다. <a class="store-page" href="{{STORE}}">스토어에서 직접 설치하기 ↗</a></p>
-      <p>기존 버전이 있다면 게임을 종료하고 저장 파일을 백업하세요. 자세한 내용은 ‘자주 묻는 질문’에서 확인할 수 있어요.</p>
-      <p>설치하다 막히셨나요? <button type="button" data-feedback="설치 문제" aria-haspopup="dialog">설치 문제 알려주기</button></p>
-      <p>아직 서툰 저희 고양이, 모쪼록 잘 부탁드립니다.<br>오늘도 무사히 정시 퇴근하시길!</p>
-      <p class="signoff">SIRIAI Lab 드림</p>
+      <h3>설치 파일을 열면 돼요.</h3>
+      <p>Microsoft가 디지털 서명한 파일을 열고 ‘설치’를 눌러 주세요. <a class="store-page" href="{{STORE}}">Microsoft Store에서 열기 ↗</a></p>
+      <p>예전 버전으로 플레이했다면 게임을 종료하고 저장 파일을 백업해 주세요. 자세한 방법은 ‘자주 묻는 질문’에 있어요.</p>
+      <p><button type="button" data-feedback="설치 문제">설치 문제 알려주기</button></p>
     </div>
   </div>
 </dialog>

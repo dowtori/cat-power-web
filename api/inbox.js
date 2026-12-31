@@ -1,3 +1,4 @@
+import { lastWeek } from '../lib/activity.js';
 import { createHash } from 'node:crypto';
 import { get, list } from '@vercel/blob';
 import { handle, secret, tag, same } from '../lib/requests.js';
@@ -22,6 +23,7 @@ export default handle(async (req, res, {action, key, cursor}) => {
   }
   const [, expires, signature] = (req.headers.cookie || '').match(/(?:^|;\s*)__Host-cat-inbox=(\d{13})\.([a-f0-9]{64})(?:;|$)/) || [];
   if (!(Number(expires) > Date.now()) || !same(signature, tag('session:' + expires))) return res.status(401).json({});
+  if (action === 'activity') return res.status(200).json({days:await lastWeek()});
   if (action !== 'list' || (cursor != null && (typeof cursor !== 'string' || cursor.length > 2048))) return res.status(400).json({});
   const page = await list({prefix:'notes/', limit:20, cursor:cursor || undefined});
   const notes = await Promise.all(page.blobs.map(async item => {

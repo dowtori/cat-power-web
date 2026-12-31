@@ -7,7 +7,22 @@
   const settings = document.querySelector('#analytics-settings')
   let active = false
   let choice
-  try { choice = localStorage.getItem(key) } catch {}
+  try { choice = localStorage.getItem(key) } catch { choice = 'no' }
+
+  const privacySignal = navigator.globalPrivacyControl || navigator.doNotTrack === '1'
+  const mode = value => ['no','yes','basic'].includes(value) ? value : privacySignal ? 'no' : 'basic'
+  choice = mode(choice)
+  const totals = ['page_view','demo_spin','install_click','store_click','feedback_submit']
+  let pending = []
+  async function count(event) {
+    try {
+      const response = await fetch('/api/activity', {
+        method:'POST', credentials:'omit', referrerPolicy:'origin', keepalive:true,
+        headers:{'Content-Type':'application/json'}, body:JSON.stringify({event})
+      })
+      return (await response.json()).basic === true
+    } catch { return false }
+  }
 
   function load(src) {
     const script = document.createElement('script')
@@ -17,12 +32,13 @@
   }
 
   function start() {
+    const storage = choice === 'yes' ? 'granted' : 'denied'
     if (active) return
     active = true
     window.dataLayer = window.dataLayer || []
     window.gtag = function () { window.dataLayer.push(arguments) }
     window.gtag('consent', 'default', {
-      analytics_storage: 'granted', ad_storage: 'denied',
+      analytics_storage: storage, ad_storage: 'denied',
       ad_user_data: 'denied', ad_personalization: 'denied'
     })
     window.gtag('set', {
@@ -36,11 +52,13 @@
     load('https://www.googletagmanager.com/gtag/js?id=' + ga)
 
     window.clarity = function () { (window.clarity.q ||= []).push(arguments) }
-    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' })
+    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: storage })
     load('https://www.clarity.ms/tag/' + project)
+    pending.forEach(send)
+    pending = null
   }
 
-  function stop() {
+  function reset() {
     active = false
     window['ga-disable-' + ga] = true
     window.clarity?.('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' })
@@ -55,7 +73,13 @@
   }
 
   function track(name) {
-    if (!active) return
+    if (choice === 'no') return
+    if (totals.includes(name)) void count(name)
+    if (active) send(name)
+    else if (pending && pending.length < 20) pending.push(name)
+  }
+
+  function send(name) {
     window.gtag('event', name)
     window.clarity('event', name)
   }
@@ -64,7 +88,7 @@
   document.addEventListener('cat-spin', () => track('demo_spin'))
   document.addEventListener('feedback-saved', () => track('feedback_submit'))
   document.addEventListener('click', e => {
-    if (!active || !e.isTrusted) return
+    if (choice === 'no' || !e.isTrusted) return
     const link = e.target.closest('a, button')
     if (!link) return
     if (link.matches('.download')) track(link.href === link.dataset.installer ? 'install_click' : 'store_click')
@@ -77,35 +101,34 @@
     }
   }, true)
 
-  function showChoice() {
-    panel.hidden = false
-    for (const button of panel.querySelectorAll('button')) {
-      button.setAttribute('aria-pressed', String(choice === button.value))
-    }
-  }
   settings.hidden = false
   settings.onclick = () => {
-    panel.classList.add('reopened')
-    showChoice()
-    panel.querySelector('button').focus()
-  }
-  for (const button of panel.querySelectorAll('button')) {
-    button.onclick = () => {
-      choice = button.value
-      try { localStorage.setItem(key, choice) } catch {}
-      panel.hidden = true
-      if (choice === 'yes') start()
-      else if (active) stop()
+    for (const button of panel.querySelectorAll('form > button')) {
+      button.setAttribute('aria-pressed', String(choice === button.value))
     }
+    panel.returnValue = ''
+    panel.showModal()
+  }
+  panel.onclose = () => {
+    const value = panel.returnValue
+    if (!['basic','yes','no'].includes(value) || value === choice) return
+    try { localStorage.setItem(key, value) } catch {
+      if (value === 'no') { choice = 'no'; reset() }
+      else alert('이 브라우저에서 설정을 저장할 수 없어요.')
+      return
+    }
+    choice = value
+    reset()
   }
   addEventListener('storage', event => {
     if (event.key !== key && event.key !== null) return
-    choice = event.newValue
-    if (choice !== 'yes' && active) stop()
-    else if (choice === 'yes' && !active) { panel.hidden = true; start() }
-    else if (choice) panel.hidden = true
-    else showChoice()
+    if (choice !== mode(event.newValue)) reset()
   })
+  if (choice === 'no') return
+  const region = count('page_view')
   if (choice === 'yes') start()
-  else if (choice !== 'no' && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') showChoice()
+  else region.then(basic => {
+    if (basic && choice === 'basic') start()
+    else pending = null
+  })
 })()
